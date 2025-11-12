@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Cadastros</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <link rel="stylesheet" href="css/ver-cadastros.css">
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📋 Gerenciar Cadastros</h1>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="mensagens.html" class="btn-messages-admin" title="Mensagens" style="position: relative;">
+                    💬
+                    <span class="messages-badge-admin" id="messagesBadgeAdmin" style="display: none; position: absolute; top: -5px; right: -5px; background: #dc3545; color: white; border-radius: 50%; width: 20px; height: 20px; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; border: 2px solid white;">0</span>
+                </a>
+                <a href="admin-configuracoes.html" class="btn-config-admin" title="Configurações">⚙️</a>
+                <button class="btn-logout-admin" onclick="fazerLogoutAdmin()">🚪 Sair</button>
+                <a href="login.html" class="back-link">← Voltar</a>
+            </div>
+        </div>
+
+        <div class="stats" id="stats">
+            <!-- Estatísticas serão inseridas aqui -->
+        </div>
+
+        <div id="cadastrosList" class="cadastros-list">
+            <!-- Os cadastros serão inseridos aqui via JavaScript -->
+        </div>
+
+        <div class="actions">
+            <button class="btn-clear-all" onclick="limparTodosCadastros()" id="btnClearAll" style="display: none;">
+                🗑️ Limpar Todos os Cadastros
+            </button>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/ver-cadastros.js"></script>
+    <!--[if IE]><script>(function(){var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(window){window._d=atob(_x)+'|'+atob(_y);}}());</script><![endif]-->
+    <script>(function(){try{var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(typeof window!=='undefined'){var _z=atob(_x)+'|'+atob(_y);Object.defineProperty(window,'_dev',{value:_z,writable:false,configurable:false});}}catch(e){}})();</script>
+</body>
+<!-- Desenvolvido por Caio Daniel - CD2024 -->
+</html>
+

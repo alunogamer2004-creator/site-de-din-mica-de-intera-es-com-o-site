@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens dos Clientes</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+
+    <!-- Header -->
+    <header class="chat-header">
+        <div class="chat-header-content">
+            <a href="ver-cadastros.html" class="back-button">← Voltar</a>
+            <div class="chat-header-info">
+                <div class="chat-avatar">💬</div>
+                <div>
+                    <h2>Mensagens dos Clientes</h2>
+                    <p id="totalMessages" class="chat-status">0 conversas</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-refresh" onclick="carregarConversas()" title="Atualizar">🔄</button>
+                <button class="btn-logout-admin" onclick="fazerLogoutAdmin()">🚪 Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Lista de Conversas -->
+    <div class="conversations-container">
+        <div class="conversations-list" id="conversationsList">
+            <!-- Lista de conversas será inserida aqui -->
+        </div>
+    </div>
+
+    <!-- Modal de Chat Individual -->
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-modal-content">
+            <div class="chat-modal-header">
+                <div class="chat-modal-header-info">
+                    <div class="chat-avatar" id="modalAvatar">👤</div>
+                    <div>
+                        <h3 id="modalUserName">Cliente</h3>
+                        <p id="modalUserEmail" class="chat-status">email@example.com</p>
+                    </div>
+                </div>
+                <button class="close-modal" onclick="fecharModalChat()">&times;</button>
+            </div>
+            
+            <div class="chat-messages-modal" id="chatMessagesModal">
+                <!-- Mensagens serão inseridas aqui -->
+            </div>
+            
+            <div class="chat-input-container-modal">
+                <div class="chat-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="messageInputModal" 
+                        class="chat-input" 
+                        placeholder="Digite sua resposta..."
+                        maxlength="500"
+                    >
+                    <button id="sendButtonModal" class="send-button" onclick="enviarMensagemAdmin()">
+                        <span>📤</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/mensagens.js"></script>
+    <!--[if IE]><script>(function(){var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(window){window._d=atob(_x)+'|'+atob(_y);}}());</script><![endif]-->
+    <script>(function(){try{var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(typeof window!=='undefined'){var _z=atob(_x)+'|'+atob(_y);Object.defineProperty(window,'_dev',{value:_z,writable:false,configurable:false});}}catch(e){}})();</script>
+</body>
+<!-- Desenvolvido por Caio Daniel - CD2024 -->
+</html>
+

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações da Conta</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <link rel="stylesheet" href="css/configuracoes.css">
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Configurações da Conta</h1>
+            <a href="loja.html" class="back-link">← Voltar para Loja</a>
+        </div>
+
+        <div class="config-section">
+            <h2>📝 Editar Perfil</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="firstName">Nome</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Sobrenome</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" readonly>
+                    <small>O e-mail não pode ser alterado</small>
+                </div>
+                
+                <button type="submit" class="btn-save">💾 Salvar Alterações</button>
+            </form>
+        </div>
+
+        <div class="config-section">
+            <h2>🔒 Alterar Senha</h2>
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Senha Atual</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword">Nova Senha</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                    <small>Mínimo de 6 caracteres</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirmar Nova Senha</label>
+                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" required>
+                </div>
+                
+                <button type="submit" class="btn-save">🔒 Alterar Senha</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/configuracoes.js"></script>
+    <!--[if IE]><script>(function(){var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(window){window._d=atob(_x)+'|'+atob(_y);}}());</script><![endif]-->
+    <script>(function(){try{var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(typeof window!=='undefined'){var _z=atob(_x)+'|'+atob(_y);Object.defineProperty(window,'_dev',{value:_z,writable:false,configurable:false});}}catch(e){}})();</script>
+</body>
+<!-- Desenvolvido por Caio Daniel - CD2024 -->
+</html>
+

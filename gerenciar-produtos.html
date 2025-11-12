@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Produtos</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <link rel="stylesheet" href="css/admin-configuracoes.css">
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>➕ Gerenciar Produtos</h1>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="btn-view-store" onclick="visualizarLoja()" title="Visualizar como a loja está">👁️ Ver Loja</button>
+                <button class="btn-logout-admin" onclick="fazerLogoutAdmin()">🚪 Sair</button>
+                <a href="admin-configuracoes.html" class="back-link">← Voltar</a>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h2>➕ Adicionar Novo Produto</h2>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName">Nome do Produto</label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Descrição</label>
+                    <textarea id="productDescription" name="productDescription" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Preço (R$)</label>
+                        <input type="number" id="productPrice" name="productPrice" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productEmoji">Emoji/Ícone</label>
+                        <input type="text" id="productEmoji" name="productEmoji" placeholder="👔" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productStock">Estoque Inicial</label>
+                        <input type="number" id="productStock" name="productStock" min="0" value="0" required>
+                        <small>Quantidade inicial em estoque</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productMinStock">Estoque Mínimo</label>
+                        <input type="number" id="productMinStock" name="productMinStock" min="0" value="5" required>
+                        <small>Quantidade mínima para notificação</small>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Imagem do Produto (opcional)</label>
+                    <div class="image-options">
+                        <div class="image-option-tab">
+                            <button type="button" class="tab-button active" onclick="mostrarOpcaoImagem('url')">🌐 URL</button>
+                            <button type="button" class="tab-button" onclick="mostrarOpcaoImagem('upload')">📤 Upload</button>
+                        </div>
+                        
+                        <div id="imageUrlOption" class="image-option-content active">
+                            <input type="text" id="productImage" name="productImage" placeholder="imagens/terno.jpg ou https://...">
+                            <small>Cole a URL da imagem ou caminho local</small>
+                        </div>
+                        
+                        <div id="imageUploadOption" class="image-option-content">
+                            <input type="file" id="productImageUpload" name="productImageUpload" accept="image/*">
+                            <small>Selecione uma imagem do seu computador (JPG, PNG, WebP)</small>
+                            <div id="imagePreview" class="image-preview" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview">
+                                <button type="button" class="btn-remove-preview" onclick="removerPreviewImagem()">🗑️ Remover</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Cores Disponíveis</label>
+                    <div id="colorsContainer">
+                        <!-- Cores serão adicionadas aqui -->
+                    </div>
+                    <button type="button" class="btn-add-color" onclick="adicionarCampoCor()">+ Adicionar Cor</button>
+                </div>
+                
+                <button type="submit" class="btn-save">➕ Adicionar Produto</button>
+            </form>
+        </div>
+        
+        <div class="config-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0;">📋 Produtos Cadastrados</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="searchProducts" placeholder="🔍 Buscar produto..." style="padding: 8px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                    <input type="file" id="importFileInput" accept=".csv,.xlsx,.xls" style="display: none;" onchange="importarDoExcel(event)">
+                    <button class="btn-excel-import" onclick="document.getElementById('importFileInput').click()" title="Importar do Excel">📥 Importar</button>
+                    <button class="btn-excel-export" onclick="exportarParaExcel()" title="Exportar para Excel">📊 Exportar</button>
+                </div>
+            </div>
+            <div class="excel-table-container">
+                <table class="excel-table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="ordenarTabela('id')">
+                                ID <span class="sort-icon" id="sort-id">⇅</span>
+                            </th>
+                            <th class="sortable" onclick="ordenarTabela('emoji')">
+                                Ícone <span class="sort-icon" id="sort-emoji">⇅</span>
+                            </th>
+                            <th class="sortable" onclick="ordenarTabela('nome')">
+                                Nome <span class="sort-icon" id="sort-nome">⇅</span>
+                            </th>
+                            <th>Descrição</th>
+                            <th class="sortable" onclick="ordenarTabela('preco')">
+                                Preço (R$) <span class="sort-icon" id="sort-preco">⇅</span>
+                            </th>
+                            <th class="sortable" onclick="ordenarTabela('estoque')">
+                                Estoque <span class="sort-icon" id="sort-estoque">⇅</span>
+                            </th>
+                            <th class="sortable" onclick="ordenarTabela('estoqueMinimo')">
+                                Est. Mín. <span class="sort-icon" id="sort-estoqueMinimo">⇅</span>
+                            </th>
+                            <th>Cores</th>
+                            <th>Status</th>
+                            <th style="min-width: 150px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Produtos serão inseridos aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Modal de Edição de Produto -->
+        <div class="edit-product-modal" id="editProductModal">
+            <div class="edit-product-content">
+                <div class="edit-product-header">
+                    <h2>✏️ Editar Produto</h2>
+                    <button class="close-edit-modal" onclick="fecharModalEdicao()">&times;</button>
+                </div>
+                <form id="editProductForm">
+                    <input type="hidden" id="editProductId">
+                    
+                    <div class="form-group">
+                        <label for="editProductName">Nome do Produto</label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editProductDescription">Descrição</label>
+                        <textarea id="editProductDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductPrice">Preço (R$)</label>
+                            <input type="number" id="editProductPrice" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editProductEmoji">Emoji/Ícone</label>
+                            <input type="text" id="editProductEmoji" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductStock">Estoque Atual</label>
+                            <input type="number" id="editProductStock" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editProductMinStock">Estoque Mínimo</label>
+                            <input type="number" id="editProductMinStock" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cores Disponíveis</label>
+                        <div id="editColorsContainer">
+                            <!-- Cores serão adicionadas aqui -->
+                        </div>
+                        <button type="button" class="btn-add-color" onclick="adicionarCampoCorEdicao()">+ Adicionar Cor</button>
+                    </div>
+                    
+                    <div class="edit-product-actions">
+                        <button type="submit" class="btn-save">💾 Salvar Alterações</button>
+                        <button type="button" class="btn-cancel" onclick="fecharModalEdicao()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/gerenciar-produtos.js"></script>
+    <!--[if IE]><script>(function(){var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(window){window._d=atob(_x)+'|'+atob(_y);}}());</script><![endif]-->
+    <script>(function(){try{var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(typeof window!=='undefined'){var _z=atob(_x)+'|'+atob(_y);Object.defineProperty(window,'_dev',{value:_z,writable:false,configurable:false});}}catch(e){}})();</script>
+</body>
+<!-- Desenvolvido por Caio Daniel - CD2024 -->
+</html>
+

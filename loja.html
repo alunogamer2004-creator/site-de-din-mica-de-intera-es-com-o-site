@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Ternos - Elegância & Estilo</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">👔 Elegância & Estilo</div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Usuário</span>
+            <a href="chat.html" class="btn-chat" title="Chat com Vendedor">
+                💬
+                <span class="chat-badge" id="chatBadge" style="display: none;">0</span>
+            </a>
+            <a href="configuracoes.html" class="btn-config" title="Configurações">⚙️</a>
+            <div class="cart-icon" onclick="abrirCarrinho()">
+                🛒
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+            <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Bem-vindo à Nossa Loja de Ternos</h1>
+            <p>Descubra a elegância perfeita para cada ocasião</p>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão inseridos aqui via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>🛒 Carrinho de Compras</h2>
+                <button class="close-cart" onclick="fecharCarrinho()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Itens do carrinho serão inseridos aqui -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout" onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/loja.js"></script>
+    <!--[if IE]><script>(function(){var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(window){window._d=atob(_x)+'|'+atob(_y);}}());</script><![endif]-->
+    <script>(function(){try{var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(typeof window!=='undefined'){var _z=atob(_x)+'|'+atob(_y);Object.defineProperty(window,'_dev',{value:_z,writable:false,configurable:false});}}catch(e){}})();</script>
+</body>
+<!-- Desenvolvido por Caio Daniel - CD2024 -->
+</html>
+

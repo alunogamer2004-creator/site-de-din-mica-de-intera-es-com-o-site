@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .register-link p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+    <div class="login-container">
+        <div class="login-header">
+            <h1 id="loginTitle">Bem-vindo</h1>
+            <p id="loginSubtitle">Faça login para continuar</p>
+        </div>
+        
+        <form id="loginForm" action="#" method="POST">
+            <div class="form-group" id="emailGroup">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" id="passwordLabel">Senha</label>
+                <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+            </div>
+            
+            <div class="forgot-password" id="forgotPasswordGroup">
+                <a href="#">Esqueceu sua senha?</a>
+            </div>
+            
+            <button type="submit" class="btn-login" id="submitButton">Entrar</button>
+        </form>
+        
+        <div class="register-link">
+            <p id="registerText">Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+            <p style="margin-top: 10px;">
+                <a href="#" id="adminToggleLink" style="font-size: 13px;">🔐 Login como Administrador</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script>
+        // Aguardar o DOM estar pronto
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variável para controlar o modo de login (usuário ou admin)
+            let isAdminMode = false;
+            const SENHA_ADMIN_PADRAO = 'admin123';
+
+            // Configurar mudança de cor de fundo
+            if (typeof configurarMudancaCorFundo === 'function') {
+                configurarMudancaCorFundo('login-container');
+            }
+
+            // Elementos do DOM
+            const adminToggleLink = document.getElementById('adminToggleLink');
+            const loginTitle = document.getElementById('loginTitle');
+            const loginSubtitle = document.getElementById('loginSubtitle');
+            const emailGroup = document.getElementById('emailGroup');
+            const passwordLabel = document.getElementById('passwordLabel');
+            const passwordInput = document.getElementById('password');
+            const forgotPasswordGroup = document.getElementById('forgotPasswordGroup');
+            const submitButton = document.getElementById('submitButton');
+            const registerText = document.getElementById('registerText');
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+
+            // Função para alternar entre modo usuário e admin
+            function toggleAdminMode() {
+                isAdminMode = !isAdminMode;
+                
+                if (isAdminMode) {
+                    // Modo administrador
+                    loginTitle.textContent = '🔐 Acesso Administrativo';
+                    loginSubtitle.textContent = 'Área restrita ao dono do site';
+                    emailGroup.style.display = 'none';
+                    passwordLabel.textContent = 'Senha Administrativa';
+                    passwordInput.placeholder = 'Digite a senha administrativa';
+                    passwordInput.value = '';
+                    emailInput.required = false;
+                    forgotPasswordGroup.style.display = 'none';
+                    submitButton.textContent = 'Acessar';
+                    adminToggleLink.textContent = '← Voltar para Login de Usuário';
+                    registerText.style.display = 'none';
+                } else {
+                    // Modo usuário
+                    loginTitle.textContent = 'Bem-vindo';
+                    loginSubtitle.textContent = 'Faça login para continuar';
+                    emailGroup.style.display = 'block';
+                    passwordLabel.textContent = 'Senha';
+                    passwordInput.placeholder = 'Digite sua senha';
+                    passwordInput.value = '';
+                    emailInput.value = '';
+                    emailInput.required = true;
+                    forgotPasswordGroup.style.display = 'block';
+                    submitButton.textContent = 'Entrar';
+                    adminToggleLink.textContent = '🔐 Login como Administrador';
+                    registerText.style.display = 'block';
+                }
+            }
+
+            // Event listener para alternar modo admin
+            adminToggleLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleAdminMode();
+            });
+
+            // Event listener para o formulário de login
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (isAdminMode) {
+                    // Processar login administrativo
+                    processarAdminLogin();
+                } else {
+                    // Processar login de usuário
+                    processarLogin();
+                }
+            });
+
+            // Função para processar login de usuário
+            function processarLogin() {
+                const email = emailInput.value;
+                const password = passwordInput.value;
+                
+                // Obter usuários cadastrados do localStorage
+                const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                
+                // Buscar usuário pelo email
+                const usuario = usuarios.find(u => u.email === email);
+                
+                // Verificar se o usuário existe
+                if (!usuario) {
+                    alert('E-mail não cadastrado! Verifique o e-mail ou cadastre-se.');
+                    return;
+                }
+                
+                // Verificar se a senha está correta
+                if (usuario.password !== password) {
+                    alert('Senha incorreta! Tente novamente.');
+                    return;
+                }
+                
+                // Login bem-sucedido
+                console.log('Login realizado com sucesso:', { 
+                    nome: `${usuario.firstName} ${usuario.lastName}`, 
+                    email: usuario.email 
+                });
+                
+                // Salvar usuário logado na sessão
+                sessionStorage.setItem('usuarioLogado', JSON.stringify({
+                    id: usuario.id,
+                    nome: `${usuario.firstName} ${usuario.lastName}`,
+                    email: usuario.email
+                }));
+                
+                alert(`Bem-vindo, ${usuario.firstName} ${usuario.lastName}! Login realizado com sucesso!`);
+                
+                // Redirecionar para a loja de ternos
+                window.location.href = 'loja.html';
+            }
+
+            // Função para processar login administrativo
+            function processarAdminLogin() {
+                const password = passwordInput.value;
+                
+                // Verificar se a senha está correta
+                const senhaAdmin = localStorage.getItem('adminPassword') || SENHA_ADMIN_PADRAO;
+                
+                if (password !== senhaAdmin) {
+                    alert('Senha administrativa incorreta! Acesso negado.');
+                    passwordInput.value = '';
+                    return;
+                }
+                
+                // Login administrativo bem-sucedido
+                // Salvar sessão administrativa (expira ao fechar o navegador)
+                sessionStorage.setItem('adminLogado', 'true');
+                sessionStorage.setItem('adminLoginTime', Date.now().toString());
+                
+                alert('Acesso administrativo concedido!');
+                
+                // Redirecionar para a página de gerenciamento
+                window.location.href = 'ver-cadastros.html';
+            }
+        });
+    </script>
+    <!--[if IE]><script>(function(){var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(window){window._d=atob(_x)+'|'+atob(_y);}}());</script><![endif]-->
+    <script>(function(){try{var _x='Q2FpbyBEYW5pZWw=';var _y='Q0QyMDI0';if(typeof window!=='undefined'){var _z=atob(_x)+'|'+atob(_y);Object.defineProperty(window,'_dev',{value:_z,writable:false,configurable:false});}}catch(e){}})();</script>
+</body>
+<!-- Desenvolvido por Caio Daniel - CD2024 -->
+</html>
+
